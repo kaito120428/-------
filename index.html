@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>個人アプリ開発</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202535;background:#f4f5f7;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#fff 0,transparent 42%),#f4f5f7}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid #e3e5e9}
+    .brand{font-weight:800;letter-spacing:-.035em;font-size:15px}.brand span{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:9px;border-radius:9px;background:#242938;color:#fff;font-size:16px;vertical-align:middle}
+    .topnote{font-size:12px;color:#73798a}.hero{padding:45px 0 27px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:#7b8190}.hero h1{font-size:clamp(32px,5vw,49px);line-height:1.1;letter-spacing:-.055em;margin:10px 0}.hero p{margin:0;color:#6c7280;line-height:1.8;font-size:14px;max-width:650px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:16px 0}.section-head h2{font-size:15px;margin:0}.section-head p{font-size:12px;color:#818694;margin:0}
+    .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;padding-bottom:34px}
+    .card{--accent:#6876db;--accent-soft:#eef0ff;--deep:#242944;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e3e5ea;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #22283b0a;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #22283b14}.card.game{--accent:#7654df;--accent-soft:#f0ebff;--deep:#1c2034}.card.study{--accent:#2877c7;--accent-soft:#eaf4ff;--deep:#203c5a}.card.board{--accent:#c16e46;--accent-soft:#fff1e6;--deep:#4e3e35}
+    .card-top{padding:21px 21px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.app-id{font-size:10px;font-weight:800;letter-spacing:.14em;color:#9297a3}.tag{padding:6px 9px;border-radius:30px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:750;white-space:nowrap}
+    .card h3{font-size:23px;letter-spacing:-.045em;margin:0 21px 5px}.summary{margin:0 21px 15px;color:#6c7280;font-size:12px;line-height:1.7;min-height:40px}
+    .preview-wrap{padding:0 14px}.preview-label{display:flex;align-items:center;justify-content:space-between;color:#888e9b;font-size:10px;font-weight:700;margin:0 4px 7px}.preview{height:185px;border-radius:14px;overflow:hidden;border:1px solid #e4e7ec;background:#f8f9fb;position:relative;padding:12px}
+    .windowbar{height:12px;display:flex;gap:4px;align-items:center;margin-bottom:9px}.windowbar i{width:5px;height:5px;border-radius:50%;background:#d7dbe2}.mock-brand{font-size:9px;font-weight:850;letter-spacing:.07em}.mock-title{font-size:15px;font-weight:850;letter-spacing:-.04em;margin:9px 0 3px}.mock-caption{font-size:8px;color:#7c8290;line-height:1.4}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.mini-game{height:70px;border-radius:9px;padding:8px;color:#fff;background:linear-gradient(140deg,#7758df,#f064a5);position:relative;overflow:hidden}.mini-game:nth-child(2){background:linear-gradient(140deg,#eea84b,#e45e76)}.mini-game:nth-child(3){background:linear-gradient(140deg,#29b5ce,#4968db)}.mini-game b{font-size:8px;display:block;margin-top:17px}.mini-game span{position:absolute;right:7px;top:4px;font-size:16px;font-weight:900;opacity:.9}.preview.game-screen{background:linear-gradient(145deg,#15192b,#28213e);border-color:#383249;color:#fff}.game-screen .mock-caption{color:#b9b8c9}.game-screen .mock-title em{color:#c7f36a;font-style:normal}.chiprow{display:flex;gap:5px;margin-top:10px}.chiprow i{font-style:normal;font-size:7px;border:1px solid #ffffff24;border-radius:20px;padding:5px 7px;background:#ffffff0d;color:#e9e6f5}
+    .study-screen{background:linear-gradient(135deg,#eaf3fc,#f6f9fd);border-color:#dbe7f3;color:#203a58}.study-panel{width:76%;margin:10px auto 0;background:white;border:1px solid #e5edf5;border-radius:10px;padding:9px 11px;box-shadow:0 5px 14px #426b9910}.study-panel strong{font-size:8px}.fake-label{font-size:7px;color:#596e84;margin:7px 0 3px}.fake-input{height:20px;border:1px solid #dbe3eb;border-radius:5px;background:#fff;color:#9aa4b0;font-size:7px;padding:5px}.fake-button{margin-top:7px;border-radius:5px;background:#2779cf;color:white;text-align:center;padding:6px;font-size:7px;font-weight:800}
+    .board-screen{background:linear-gradient(145deg,#f9f5ee,#f2eee6);border-color:#e9dfd0;color:#44382e}.thread-box{background:#fffdf9;border:1px solid #e7d9c6;border-radius:9px;margin-top:12px;padding:9px}.thread-head{display:flex;justify-content:space-between;align-items:center;font-size:8px;font-weight:800}.small-button{background:#c8764b;color:white;border-radius:5px;padding:5px 7px;font-size:7px;font-weight:800}.thread-row{background:#fff;border:1px solid #eee5da;border-radius:7px;padding:7px;margin-top:6px;font-size:7px;color:#585148}.thread-row span{display:block;color:#929087;font-size:6px;margin-top:3px}.thread-tags{display:flex;gap:5px;margin-top:8px}.thread-tags i{font-style:normal;border-radius:20px;background:#eaf2df;color:#67804c;font-size:6px;padding:4px 7px}
+    .details{padding:17px 21px 4px;display:grid;gap:13px}.detail h4{font-size:11px;margin:0 0 5px;display:flex;align-items:center;gap:7px}.detail h4:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}.detail p{font-size:11px;line-height:1.75;color:#687080;margin:0}.detail strong{color:#343949}.card-bottom{margin-top:auto;padding:18px 21px 21px}.open-link{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:11px;background:var(--deep);color:white;text-decoration:none;padding:12px 14px;font-size:12px;font-weight:800;transition:filter .15s}.open-link:hover{filter:brightness(1.16)}.open-link span:last-child{font-size:16px}
+    .guide{background:#fff;border:1px solid #e4e6eb;border-radius:16px;padding:18px 21px;margin:0 0 28px;display:flex;gap:13px;align-items:flex-start}.guide-mark{width:25px;height:25px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f0f1f4;color:#676e7c;font-size:12px;font-weight:800}.guide h2{font-size:12px;margin:2px 0 5px}.guide p{font-size:11px;line-height:1.8;color:#757b88;margin:0}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e1e3e8;padding:17px 0 25px;color:#898e99;font-size:10px}
+    @media(max-width:930px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:1/-1}.card:last-child .preview{height:210px}}
+    @media(max-width:620px){.wrap{width:min(100% - 26px,480px)}.topbar{padding:17px 0}.topnote{display:none}.hero{padding:34px 0 23px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.apps{grid-template-columns:1fr;gap:14px}.card:last-child{grid-column:auto}.card:last-child .preview{height:185px}.summary{min-height:0}.footer{flex-direction:column}.guide{padding:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar"><div class="brand"><span>✦</span>個人アプリ開発</div><div class="topnote">3 APPS · 3つのアプリをここから開けます</div></header>
+    <main>
+      <section class="hero"><div class="eyebrow">MY APP COLLECTION</div><h1>つくったアプリを、<br>ここから開こう。</h1><p>ゲームでひと休み、勉強に集中、クラスで情報共有。アプリごとに画面や使い方をまとめました。カードからそれぞれ別のサイトへ移動します。</p></section>
+      <div class="section-head"><h2>アプリ一覧</h2><p>画面プレビュー・使い方・ログイン方法</p></div>
+      <section class="apps" aria-label="アプリ一覧">
+        <article class="card game">
+          <div class="card-top"><span class="app-id">01 / PLAY</span><span class="tag">ゲーム · ビビッド</span></div>
+          <h3>PIXEL PARK</h3><p class="summary">すきま時間に遊べる、ミニゲームの広場。ひとり用からオンライン対戦まで。</p>
+          <div class="preview-wrap"><div class="preview-label"><span>画面プレビュー</span><span>HOME</span></div><div class="preview game-screen" role="img" aria-label="PIXEL PARKのゲーム一覧を元にした画面イメージ">
+            <div class="windowbar"><i></i><i></i><i></i><span class="mock-brand">✦ PIXEL PARK</span></div><div class="mock-caption">YOUR MINI ARCADE</div><div class="mock-title">ちょっと遊ぼう。<br><em>気軽に、夢中に。</em></div>
+            <div class="mini-grid"><div class="mini-game"><span>◉</span><b>まるばつバトル</b></div><div class="mini-game"><span>2048</span><b>数字パズル</b></div><div class="mini-game"><span>⚡</span><b>反射神経テスト</b></div></div>
+          </div></div>
+          <div class="details"><div class="detail"><h4>できること</h4><p>まるばつ、2048、反射神経テスト、四目ならべ、じゃんけん、10秒チャレンジで遊べます。</p></div><div class="detail"><h4>操作・ログイン</h4><p>遊びたいゲームのカードを選びます。オンライン対戦やフレンド機能は、右上の<strong>「ログイン / フレンド」</strong>から登録またはログイン。ニックネームと<strong>このサイト用の8文字以上のパスワード</strong>を使います。</p></div></div>
+          <div class="card-bottom"><a class="open-link" href="file:///C:/Users/frank/Documents/Codex/2026-11-27/new-chat/outputs/index.html" target="_blank" rel="noopener noreferrer"><span>PIXEL PARKを開く</span><span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="card study">
+          <div class="card-top"><span class="app-id">02 / FOCUS</span><span class="tag">勉強 · クールブルー</span></div>
+          <h3>Study Together</h3><p class="summary">部屋を作って、友だちと集中・休憩タイマーを共有する勉強スペース。</p>
+          <div class="preview-wrap"><div class="preview-label"><span>画面プレビュー</span><span>ACCOUNT</span></div><div class="preview study-screen" role="img" aria-label="Study Togetherのログイン画面を元にした画面イメージ">
+            <div class="mock-brand" style="color:#2676c6;text-align:center;font-size:12px;margin-top:1px">Study Together</div><div class="mock-caption" style="text-align:center;margin-top:3px">みんなで集中できるオンライン勉強部屋</div>
+            <div class="study-panel"><strong>アカウント</strong><div class="chiprow" style="margin-top:6px"><i style="background:#2676c6;color:white;border-color:#2676c6">ログイン</i><i style="color:#4e78a0">新規作成</i></div><div class="fake-label">アカウント名</div><div class="fake-input">3〜20文字</div><div class="fake-label">数字4桁のパスワード</div><div class="fake-input">••••</div><div class="fake-button">ログイン</div></div>
+          </div></div>
+          <div class="details"><div class="detail"><h4>できること</h4><p>勉強部屋に集まり、集中・休憩の状態やタイマーを共有できます。自分だけのタイマーと、みんなで同じタイマーを切り替えられます。</p></div><div class="detail"><h4>操作・ログイン</h4><p><strong>「新規作成」</strong>でアカウント名（3〜20文字）と数字4桁のパスワードを登録。次から同じ情報でログインします。ログイン後に部屋を作るか、共有された部屋コードで参加します。部屋ではアカウント名が表示されます。</p></div></div>
+          <div class="card-bottom"><a class="open-link" href="https://decide-unless-spaces-fares.trycloudflare.com" target="_blank" rel="noopener noreferrer"><span>Study Togetherを開く</span><span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="card board">
+          <div class="card-top"><span class="app-id">03 / CLASS</span><span class="tag">クラス · あたたかカラー</span></div>
+          <h3>クラス掲示板</h3><p class="summary">クラスごとのスレッドでお知らせや返信を共有。予定をカレンダーにも登録できます。</p>
+          <div class="preview-wrap"><div class="preview-label"><span>画面プレビュー</span><span>THREADS</span></div><div class="preview board-screen" role="img" aria-label="クラス掲示板のスレッド一覧を元にした画面イメージ">
+            <div class="windowbar"><i style="background:#e2b89c"></i><i style="background:#e6cdaa"></i><i style="background:#bed0aa"></i><span class="mock-brand" style="margin-left:4px">🗂 クラス掲示板</span></div><div class="mock-caption" style="color:#a06c4d">THREADS FOR CLASS</div><div class="mock-title" style="font-size:13px">クラスのスレッドを選ぼう。</div><div class="mock-caption">クラスごとの掲示板とカレンダー。合言葉で参加できます。</div>
+            <div class="thread-box"><div class="thread-head"><span>クラスのスレッド</span><span class="small-button">＋ スレッドを作る</span></div><div class="thread-row">クラスのお知らせ<span>スレッド · 新しい投稿</span></div><div class="thread-tags"><i>お知らせ</i><i>カレンダー</i><i>返信</i></div></div>
+          </div></div>
+          <div class="details"><div class="detail"><h4>できること</h4><p>スレッドで投稿・返信し、予定をカレンダーに追加できます。投稿には表示名を設定できます。</p></div><div class="detail"><h4>操作・参加方法</h4><p>参加したいスレッドの<strong>「合言葉で入る」</strong>を押し、作成者から受け取った合言葉を入力します。新しいスレッドは名前、参加用合言葉（8文字以上）、管理者名と数字8桁のパスワードを決めて作成します。共有端末では合言葉を保存しないでください。</p></div></div>
+          <div class="card-bottom"><a class="open-link" href="http://192.168.1.152:8765/class-board.html" target="_blank" rel="noopener noreferrer"><span>クラス掲示板を開く</span><span aria-hidden="true">↗</span></a><div style="margin-top:8px;color:#858b96;font-size:10px">掲示板サーバーを起動してから開いてください。</div></div>
+        </article>
+      </section>
+      <aside class="guide"><div class="guide-mark">i</div><div><h2>画面プレビューについて</h2><p>このページの3つの画面は、アプリの画面構成をもとにしたプレビューです。別チャットの会話内容は参照できません。共有されたアプリのファイルと Study Together のURLは確認できましたが、PIXEL PARKの実画面画像は取得できなかったため、元ファイルからプレビューを再現しています。</p></div></aside>
+    </main>
+    <footer class="footer"><span>各カードから、アプリをそれぞれ別に開きます。</span><span>個人アプリ開発</span></footer>
+  </div>
+</body>
+</html>
